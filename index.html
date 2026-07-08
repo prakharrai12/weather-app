@@ -1,78 +1,136 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WeatherSphere</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+    <div class="background-orb orb-one"></div>
+    <div class="background-orb orb-two"></div>
+    <div class="background-orb orb-three"></div>
 
-    <main class="container">
-
-        <div class="weather-card">
-
-            <h1 class="logo"><i class="fa-solid fa-cloud-sun"></i>
-WeatherSphere</h1>
-
-            <div class="search-box">
-
-                <input
-                    type="text"
-                    id="cityInput"
-                    placeholder="Search your city...">
-
-                <button id="searchBtn">
-                    Search
-                </button>
-
+    <div id="landingPage">
+        <div class="hero glass-panel">
+            <div class="hero-subtext">Premium Weather Experience</div>
+            <div class="hero-logo">
+                <i class="fa-solid fa-cloud-sun"></i>
             </div>
-
-            <div class="weather-info">
-                <div class="weather-icon">
-
-    <img
-    id="weatherIcon"
-    src="assets/icons/sunny.png"
-    alt="Weather">
-
-</div>
-
-                <h2 id="cityName">New Delhi</h2>
-
-                <h1 id="temperature">28°C</h1>
-
-                <p id="description">
-                    Clear Sky
-                </p>
-
-            </div>
-
-            <div class="details">
-
-                <div class="detail-card">
-                    <h3>💧 Humidity</h3>
-                    <p id="humidity">68%</p>
-                </div>
-
-                <div class="detail-card">
-                    <h3>🌬 Wind</h3>
-                    <p id="wind">12 km/h</p>
-                </div>
-
-            </div>
-
+            <h1>WeatherSphere</h1>
+            <p>Turn everyday forecasts into a calm, elegant experience with smart weather insights, planning tools, and a beautifully crafted dashboard.</p>
+            <button id="startBtn">
+                Enter Dashboard
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
         </div>
+    </div>
 
+    <main id="dashboard" class="hidden">
+        <div class="dashboard">
+            <aside class="notes-panel glass-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">Planning</p>
+                        <h2>Today's Focus</h2>
+                    </div>
+                    <span class="panel-pill">Daily</span>
+                </div>
+
+                <div class="task-input-row">
+                    <input type="text" id="taskInput" placeholder="Add a task...">
+                    <button id="addTaskBtn">Add</button>
+                </div>
+
+                <ul id="taskList" class="task-list"></ul>
+            </aside>
+
+            <section class="weather-section">
+                <div class="weather-card glass-panel">
+                    <div class="weather-topbar">
+                        <div class="weather-badge" id="weatherMood">Balanced climate</div>
+                        <div class="weather-meta">
+                            <span id="liveTime"></span>
+                            <span>Live mood</span>
+                        </div>
+                    </div>
+
+                    <h1 class="logo">
+                        <i class="fa-solid fa-cloud-sun"></i>
+                        WeatherSphere
+                    </h1>
+
+                    <div class="search-box">
+                        <input type="text" id="cityInput" placeholder="Search a city...">
+                        <button id="searchBtn">Search</button>
+                    </div>
+
+                    <div class="weather-info">
+                        <div class="weather-icon">
+                            <img id="weatherIcon" src="assets/icon/cloudy.png" alt="Weather">
+                        </div>
+
+                        <h2 id="cityName">Search Any City</h2>
+                        <h1 id="temperature">--</h1>
+                        <p id="description">Your weather report will appear here.</p>
+                        <div class="mood-pill" id="moodText">Gentle breeze</div>
+                    </div>
+
+                    <div class="details">
+                        <div class="detail-card">
+                            <i class="fa-solid fa-droplet"></i>
+                            <h3>Humidity</h3>
+                            <p id="humidity">--</p>
+                        </div>
+                        <div class="detail-card">
+                            <i class="fa-solid fa-wind"></i>
+                            <h3>Wind</h3>
+                            <p id="wind">--</p>
+                        </div>
+                        <div class="detail-card">
+                            <i class="fa-solid fa-eye"></i>
+                            <h3>Visibility</h3>
+                            <p id="visibility">--</p>
+                        </div>
+                        <div class="detail-card">
+                            <i class="fa-solid fa-gauge-high"></i>
+                            <h3>Pressure</h3>
+                            <p id="pressure">--</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="calendar-panel glass-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">Schedule</p>
+                        <h2>Calendar</h2>
+                    </div>
+                    <span class="panel-pill">Smart</span>
+                </div>
+
+                <div class="calendar-controls">
+                    <button id="prevMonthBtn" aria-label="Previous month">←</button>
+                    <h3 id="calendarTitle"></h3>
+                    <button id="nextMonthBtn" aria-label="Next month">→</button>
+                </div>
+
+                <div id="calendarGrid" class="calendar-grid"></div>
+
+                <div class="event-card">
+                    <div class="event-form">
+                        <input type="text" id="eventInput" placeholder="Add an event..."></input>
+                        <button id="addEventBtn">Add</button>
+                    </div>
+                    <div class="selected-date" id="selectedDateLabel"></div>
+                    <ul id="eventList" class="event-list"></ul>
+                </div>
+            </aside>
+        </div>
     </main>
 
     <script src="script.js"></script>
-
 </body>
-
 </html>
