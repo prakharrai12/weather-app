@@ -79,3 +79,85 @@ body{
     border-radius:15px;
     text-align:center;
 }
+
+.weather-icon{
+
+display:flex;
+
+justify-content:center;
+
+margin-bottom:20px;
+
+}
+
+.weather-icon img{
+
+width:140px;
+
+height:140px;
+
+transition:.5s;
+
+}
+
+/* ==========================
+Animations
+========================== */
+
+.weather-card{
+    animation: float 5s ease-in-out infinite;
+    transition: .4s;
+}
+
+.weather-card:hover{
+    transform: scale(1.02);
+}
+
+.weather-icon img{
+    width:140px;
+    height:140px;
+    transition:.5s;
+}
+
+.weather-icon img:hover{
+    transform:rotate(10deg) scale(1.1);
+}
+
+.search-box button{
+    transition:.3s;
+}
+
+.search-box button:hover{
+    background:#2196F3;
+    color:white;
+    transform:scale(1.05);
+}
+
+.detail-card{
+    transition:.3s;
+}
+
+.detail-card:hover{
+    transform:translateY(-8px);
+    background:rgba(255,255,255,.25);
+}
+
+body{
+    transition:1s;
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(0px);
+}
+
+50%{
+transform:translateY(-12px);
+}
+
+100%{
+transform:translateY(0px);
+}
+
+}
