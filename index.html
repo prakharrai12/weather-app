@@ -1,25 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WeatherSphere</title>
+    <title>WeatherSphere Pro - Global Weather & Smart Planning</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- Background Atmospheric Orbs -->
     <div class="background-orb orb-one"></div>
     <div class="background-orb orb-two"></div>
     <div class="background-orb orb-three"></div>
 
+    <!-- Dynamic Weather Particle Canvas (Rain, Snow, Stars, Fog, Sun) -->
+    <canvas id="weatherCanvas" class="weather-canvas"></canvas>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Landing Page Hero -->
     <div id="landingPage">
         <div class="hero glass-panel">
-            <div class="hero-subtext">Premium Weather Experience</div>
+            <div class="hero-subtext">Premium Live Weather Experience</div>
             <div class="hero-logo">
                 <i class="fa-solid fa-cloud-sun"></i>
             </div>
-            <h1>WeatherSphere</h1>
-            <p>Turn everyday forecasts into a calm, elegant experience with smart weather insights, planning tools, and a beautifully crafted dashboard.</p>
+            <h1>WeatherSphere Pro</h1>
+            <p>Experience precision global forecasting powered by live real-time radar data, smart activity recommendations, 7-day planning tools, and an exquisite glassmorphic dashboard.</p>
             <button id="startBtn">
                 Enter Dashboard
                 <i class="fa-solid fa-arrow-right"></i>
@@ -27,53 +35,131 @@
         </div>
     </div>
 
+    <!-- Main Dashboard -->
     <main id="dashboard" class="hidden">
-        <div class="dashboard">
+        <header class="dashboard-header glass-panel">
+            <div class="header-brand">
+                <i class="fa-solid fa-cloud-sun"></i>
+                <span>WeatherSphere Pro</span>
+            </div>
+            <div class="header-controls">
+                <button id="unitToggle" class="header-btn" title="Toggle Temperature Unit">
+                    <i class="fa-solid fa-temperature-half"></i>
+                    <span id="unitLabel">°C / km/h</span>
+                </button>
+                <button id="themeToggle" class="header-btn" title="Toggle Dark/Light Theme">
+                    <i class="fa-solid fa-moon" id="themeIcon"></i>
+                    <span id="themeLabel">Dark Mode</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="dashboard-grid">
+            <!-- Left Aside: Productivity & Tasks -->
             <aside class="notes-panel glass-panel">
                 <div class="panel-heading">
                     <div>
-                        <p class="eyebrow">Planning</p>
+                        <p class="eyebrow">Productivity</p>
                         <h2>Today's Focus</h2>
                     </div>
                     <span class="panel-pill">Daily</span>
                 </div>
 
-                <div class="task-input-row">
-                    <input type="text" id="taskInput" placeholder="Add a task...">
-                    <button id="addTaskBtn">Add</button>
+                <div class="task-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="active">Active</button>
+                    <button class="filter-btn" data-filter="completed">Done</button>
                 </div>
+
+                <div class="task-input-wrapper">
+                    <div class="priority-row">
+                        <label for="taskPriority" class="priority-label">Priority:</label>
+                        <select id="taskPriority" class="priority-select" aria-label="Priority">
+                            <option value="high">🔴 High</option>
+                            <option value="med" selected>🟡 Med</option>
+                            <option value="low">🟢 Low</option>
+                        </select>
+                    </div>
+                    <div class="task-input-row">
+                        <input type="text" id="taskInput" placeholder="Add a task...">
+                        <button id="addTaskBtn" title="Add Task"><i class="fa-solid fa-plus"></i> Add</button>
+                    </div>
+                </div>
+
+                <button id="suggestTaskBtn" class="suggest-btn" title="Generate task based on weather">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>Weather-Based Suggestions</span>
+                </button>
 
                 <ul id="taskList" class="task-list"></ul>
             </aside>
 
+            <!-- Center Section: Weather Dashboard -->
             <section class="weather-section">
                 <div class="weather-card glass-panel">
+                    <!-- Skeleton Loading Screen Overlay -->
+                    <div id="skeletonOverlay" class="skeleton-overlay hidden">
+                        <div class="skeleton-topbar">
+                            <div class="skeleton-box badge-skel"></div>
+                            <div class="skeleton-box meta-skel"></div>
+                        </div>
+                        <div class="skeleton-box search-skel"></div>
+                        <div class="skeleton-box chips-skel"></div>
+                        <div class="skeleton-center">
+                            <div class="skeleton-circle icon-skel"></div>
+                            <div class="skeleton-box title-skel"></div>
+                            <div class="skeleton-box temp-skel"></div>
+                            <div class="skeleton-box desc-skel"></div>
+                        </div>
+                        <div class="skeleton-grid details-skel">
+                            <div class="skeleton-box card-skel"></div>
+                            <div class="skeleton-box card-skel"></div>
+                            <div class="skeleton-box card-skel"></div>
+                            <div class="skeleton-box card-skel"></div>
+                            <div class="skeleton-box card-skel"></div>
+                            <div class="skeleton-box card-skel"></div>
+                        </div>
+                    </div>
+
                     <div class="weather-topbar">
                         <div class="weather-badge" id="weatherMood">Balanced climate</div>
                         <div class="weather-meta">
                             <span id="liveTime"></span>
-                            <span>Live mood</span>
+                            <span id="aqiBadge" class="aqi-badge">AQI: --</span>
                         </div>
                     </div>
 
-                    <h1 class="logo">
-                        <i class="fa-solid fa-cloud-sun"></i>
-                        WeatherSphere
-                    </h1>
-
                     <div class="search-box">
-                        <input type="text" id="cityInput" placeholder="Search a city...">
+                        <input type="text" id="cityInput" placeholder="Search global city (e.g. New York, Tokyo, Paris)...">
+                        <button id="locationBtn" title="Use Current GPS Location" aria-label="Current Location">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </button>
                         <button id="searchBtn">Search</button>
                     </div>
 
+                    <div id="chipsContainer" class="chips-row">
+                        <!-- Dynamic favorite and recent city chips -->
+                    </div>
+
                     <div class="weather-info">
+                        <div class="city-header-row">
+                            <h2 id="cityName">Search Any City</h2>
+                            <button id="favoriteBtn" class="star-btn" title="Add to Favorites" aria-label="Star City">
+                                <i class="fa-regular fa-star" id="favoriteIcon"></i>
+                            </button>
+                        </div>
+
                         <div class="weather-icon">
                             <img id="weatherIcon" src="assets/icon/cloudy.png" alt="Weather">
                         </div>
 
-                        <h2 id="cityName">Search Any City</h2>
                         <h1 id="temperature">--</h1>
-                        <p id="description">Your weather report will appear here.</p>
+                        <p class="feels-like" id="feelsLikeRow">
+                            Feels like <strong id="feelsLikeVal">--</strong> &nbsp;|&nbsp; 
+                            High: <strong id="tempHigh">--</strong> &nbsp;|&nbsp; 
+                            Low: <strong id="tempLow">--</strong>
+                        </p>
+                        <p id="description">Your live weather report will appear here.</p>
                         <div class="mood-pill" id="moodText">Gentle breeze</div>
                     </div>
 
@@ -85,7 +171,7 @@
                         </div>
                         <div class="detail-card">
                             <i class="fa-solid fa-wind"></i>
-                            <h3>Wind</h3>
+                            <h3>Wind Speed</h3>
                             <p id="wind">--</p>
                         </div>
                         <div class="detail-card">
@@ -98,10 +184,43 @@
                             <h3>Pressure</h3>
                             <p id="pressure">--</p>
                         </div>
+                        <div class="detail-card">
+                            <i class="fa-solid fa-sun"></i>
+                            <h3>UV Index</h3>
+                            <p id="uvIndex">--</p>
+                        </div>
+                        <div class="detail-card">
+                            <i class="fa-solid fa-clock"></i>
+                            <h3>Sun / Moon</h3>
+                            <p id="sunTimes">--</p>
+                        </div>
+                    </div>
+
+                    <!-- 24-Hour Forecast Section -->
+                    <div class="hourly-forecast-section">
+                        <div class="section-title">
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                            <span>24-Hour Forecast</span>
+                        </div>
+                        <div id="hourlyScroll" class="hourly-scroll-container">
+                            <div class="empty-state">Search for a city or use GPS to view hourly forecast.</div>
+                        </div>
+                    </div>
+
+                    <!-- 7-Day Extended Forecast Section -->
+                    <div class="daily-forecast-section">
+                        <div class="section-title">
+                            <i class="fa-solid fa-calendar-days"></i>
+                            <span>7-Day Extended Forecast</span>
+                        </div>
+                        <div id="dailyGrid" class="daily-grid-container">
+                            <div class="empty-state">Search for a city or use GPS to view 7-day outlook.</div>
+                        </div>
                     </div>
                 </div>
             </section>
 
+            <!-- Right Aside: Schedule & Calendar -->
             <aside class="calendar-panel glass-panel">
                 <div class="panel-heading">
                     <div>
@@ -121,7 +240,8 @@
 
                 <div class="event-card">
                     <div class="event-form">
-                        <input type="text" id="eventInput" placeholder="Add an event..."></input>
+                        <input type="time" id="eventTimeInput" title="Event Time" value="10:00">
+                        <input type="text" id="eventInput" placeholder="Add an event...">
                         <button id="addEventBtn">Add</button>
                     </div>
                     <div class="selected-date" id="selectedDateLabel"></div>
